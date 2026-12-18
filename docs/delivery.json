@@ -8,5 +8,7 @@
   "spreadsheetVisibility": "private; owner must enable anyone-with-link reader before submission",
   "applicationForm": "not submitted",
   "recordedImplementationStartedAt": "2026-12-18T11:24:57Z",
-  "initialSpecificationReadingMinutesApprox": 2
+  "chatTurnStartedAt": "2026-12-18T11:24:18Z",
+  "verifiedAndPackagedAt": "2026-12-18T11:44:02Z",
+  "elapsedToVerifiedPackageSeconds": 1184
 }
