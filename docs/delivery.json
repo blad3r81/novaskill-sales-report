@@ -1,0 +1,12 @@
+{
+  "website": "https://blad3r81.github.io/novaskill-sales-report/",
+  "repository": "https://github.com/blad3r81/novaskill-sales-report",
+  "spreadsheet": "https://docs.google.com/spreadsheets/d/1LlYd8kYcgHMgCbAFNlN8YEau-6Ct-47MjqZ0eM0WVGc/edit",
+  "websiteVerification": "HTTP 200 and anonymous Chromium interaction check passed",
+  "task1": "implemented and publicly deployed",
+  "task2": "code tested locally; not deployed without bot token and Google Apps Script authorization",
+  "spreadsheetVisibility": "private; owner must enable anyone-with-link reader before submission",
+  "applicationForm": "not submitted",
+  "recordedImplementationStartedAt": "2026-12-18T11:24:57Z",
+  "initialSpecificationReadingMinutesApprox": 2
+}
