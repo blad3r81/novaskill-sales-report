@@ -1,11 +1,11 @@
 """Repeatable UI acceptance check. Needs Python Playwright and Chromium."""
-import json,re
+import json,re,os
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 ROOT=Path(__file__).resolve().parents[1]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path='/usr/bin/chromium',headless=True,args=['--no-sandbox']);page=b.new_page(viewport={'width':1440,'height':1000});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
- page.goto('http://127.0.0.1:3001',wait_until='networkidle');page.wait_for_timeout(800)
+ page.goto(os.environ.get('BASE_URL','http://127.0.0.1:3001'),wait_until='networkidle');page.wait_for_timeout(800)
  expect(page.get_by_role('heading',name='Своя команда. Управляемый рост.')).to_be_visible()
  for month,warm,hot in [('Июнь','92','9'),('Июль','127','14'),('Август','176','18')]:
   page.get_by_role('button',name=month,exact=True).click();expect(page.locator('#warm-kpi')).to_have_text(warm);expect(page.locator('#hot-kpi')).to_have_text(hot)

@@ -10,5 +10,13 @@
   "recordedImplementationStartedAt": "2026-12-18T11:24:57Z",
   "chatTurnStartedAt": "2026-12-18T11:24:18Z",
   "verifiedAndPackagedAt": "2026-12-18T11:44:02Z",
-  "elapsedToVerifiedPackageSeconds": 1184
+  "elapsedToVerifiedPackageSeconds": 1184,
+  "latestAudit": {
+    "checkedAt": "2026-12-18T11:52:18.000Z",
+    "startedAt": "2026-12-18T11:47:47.000Z",
+    "elapsedToVerifiedDocumentationSeconds": 271,
+    "requirementsReport": "docs/audit.md",
+    "frontend": "verified against specification and public deployment",
+    "submission": "incomplete: private spreadsheet, bot not running, form not submitted"
+  }
 }
