@@ -12,7 +12,7 @@ login=private/'google-login';login.mkdir(mode=0o700,exist_ok=True)
 (login/'.clasp.json').write_text(json.dumps({'scriptId':'local-authorization-only','rootDir':'.'}))
 (login/'appsscript.json').write_text(json.dumps({'timeZone':'Etc/UTC','runtimeVersion':'V8','oauthScopes':['https://www.googleapis.com/auth/script.projects','https://www.googleapis.com/auth/drive']}))
 callback=private/'google_callback.txt';callback.touch(mode=0o600,exist_ok=True);os.chmod(callback,0o600)
-if callback.read_text().strip():raise SystemExit('Файл google_callback.txt уже содержит данные. Не запускайте повторный вход поверх существующего.')
+if callback.read_text().strip():callback.write_text('')  # A previous one-time code cannot authorize a new PKCE flow.
 master,slave=pty.openpty()
 child=subprocess.Popen(['npm','exec','--yes','--package=@google/clasp@3.4.1','--','clasp','-A',str(private/'google-oauth.json'),'login','--no-localhost','--use-project-scopes'],cwd=login,stdin=slave,stdout=slave,stderr=slave,start_new_session=True)
 os.close(slave);buffer='';announced=False;fed=False;deadline=time.monotonic()+60*60
@@ -49,5 +49,6 @@ try:
 finally:
  if child.poll() is None:os.killpg(child.pid,signal.SIGTERM)
  os.close(master)
+ callback.write_text('')
  pidfile=private/'google-login.pid'
  if pidfile.exists() and pidfile.read_text().strip()==str(os.getpid()):pidfile.unlink()

@@ -24,7 +24,7 @@ async function status(){try{const d=await(await fetch(base+'/status',{cache:'no-
 def login_active():
  try:
   pid=int((private/'google-login.pid').read_text());command=(Path('/proc')/str(pid)/'cmdline').read_bytes()
-  return b'scripts/google-login.py' in command
+  return b'scripts/google-login.py' in command and (Path('/proc')/str(pid)/'cwd').resolve()==root
  except (OSError,ValueError):return False
 def write_private(name,value):
  p=private/name
@@ -68,6 +68,9 @@ class Handler(SimpleHTTPRequestHandler):
    elif self.path==base+'/google-callback':
     value=str(data.get('url','')).strip();url=urllib.parse.urlparse(value)
     if url.hostname not in ['localhost','127.0.0.1'] or not urllib.parse.parse_qs(url.query).get('code'):raise ValueError('Нужен полный адрес localhost после входа в Google')
+    if not login_active():raise ValueError('Вход Google устарел. Сначала нажмите «Подготовить вход Google».')
+    expected=urllib.parse.parse_qs(urllib.parse.urlparse((private/'google_login_url.txt').read_text().strip()).query).get('state')
+    if urllib.parse.parse_qs(url.query).get('state')!=expected:raise ValueError('Этот адрес относится к другому входу. Используйте последнюю ссылку Google.')
     write_private('google_callback.txt',value)
    else:self.send_json({'message':'Неизвестный адрес'},404);return
    self.send_json({'saved':True})
